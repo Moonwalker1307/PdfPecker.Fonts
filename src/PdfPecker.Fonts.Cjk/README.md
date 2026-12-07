@@ -17,6 +17,8 @@ byte[] pdf = HtmlToPdf.Convert("<p>你好，世界</p>", options);
   `"Noto Sans SC"` and so on, and `"Noto Sans Mono CJK JP"` and the other monospaced families.
 - Nothing is read when the fonts are registered. The first document with CJK text reads one weight's collection
   (about 20 MB, kept once for the process), and the PDF embeds only the glyphs it uses.
+- PDF to image: `new ImageOptions { Fonts = new FontCollection().AddNotoSansCjk("ja") }` draws the CJK text of PDFs
+  that don't embed their fonts (PdfPecker 1.26.0 and later).
 - Works with trimming and Native AOT. The package has PdfPecker's version and needs that PdfPecker release.
 
 The fonts are © Adobe, under the SIL Open Font License 1.1; see THIRD-PARTY-NOTICES.md in the package. More packages

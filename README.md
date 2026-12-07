@@ -31,6 +31,15 @@ No CSS change is needed: text in characters that a document's own fonts lack fal
 falls back to the system's fonts. CSS can also name them, as `font-family: "Noto Sans CJK JP"` or by their Google Fonts
 names such as `"Noto Sans JP"` and `"Noto Serif TC"`.
 
+The same fonts help when PdfPecker renders a PDF to an image. A PDF that names a font without embedding it, as many
+Chinese, Japanese and Korean PDFs do, is drawn with PdfPecker's built-in faces, which have no CJK characters; from
+1.26.0, `ImageOptions.Fonts` draws those characters with the fonts you pass:
+
+```csharp
+var options = new ImageOptions { Fonts = new FontCollection().AddNotoSansCjk("ja") };
+byte[] png = PdfToImage.ConvertPage(pdf, 0, options);
+```
+
 ## Fast and light until used
 
 - **Registering costs nothing.** The calls only record each face's name, weight and the characters it has (generated
